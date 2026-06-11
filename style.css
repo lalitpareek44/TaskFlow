@@ -1,0 +1,502 @@
+/* ==========================================================================
+   1. VARIABLES & THEMING
+   ========================================================================== */
+:root {
+    /* Dark Mode Colors (Default) */
+    --bg-color: #0b0f19;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --glass-bg: rgba(22, 28, 45, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.3);
+    
+    /* Branding Core Colors */
+    --primary-grad: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+    --logo-grad: linear-gradient(135deg, #06b6d4 0%, #a855f7 100%);
+    --cyan: #06b6d4;
+    --purple: #a855f7;
+    
+    /* Functional Token variables */
+    --card-radius: 18px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+    /* Light Mode Overrides */
+    --bg-color: #f4f6fa;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --glass-shadow: rgba(31, 41, 55, 0.08);
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease;
+}
+
+/* Background Blur Elements */
+.bg-blur {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+.blur-1 {
+    top: -10%;
+    right: -10%;
+    background: var(--purple);
+}
+.blur-2 {
+    bottom: -10%;
+    left: -10%;
+    background: var(--cyan);
+}
+
+/* App Container Layout */
+.app-container {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* ==========================================================================
+   3. GLASSMORPHISM COMPONENT
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+    transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   4. HEADER & LOGO BRANDING
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 4px;
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Premium Built-In LP Logo */
+.lp-logo {
+    width: 48px;
+    height: 48px;
+    background: var(--logo-grad);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.lp-logo::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(255,255,255,0.2), transparent);
+}
+
+.lp-logo span {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.5px;
+}
+
+.brand-text h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.creator-tag {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.creator-tag span {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Theme Toggle Button */
+.icon-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.icon-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Theme Switcher Visibility Control */
+[data-theme="dark"] .sun-icon,
+[data-theme="light"] .moon-icon {
+    display: block;
+}
+
+[data-theme="dark"] .moon-icon,
+[data-theme="light"] .sun-icon {
+    display: none;
+}
+
+/* ==========================================================================
+   5. DASHBOARD STATS CARD
+   ========================================================================== */
+.stats-card {
+    display: flex;
+    padding: 20px;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 35px;
+    background: var(--glass-border);
+}
+
+.text-cyan { color: var(--cyan); }
+.text-purple { color: var(--purple); }
+
+/* ==========================================================================
+   6. ACTIONS & INPUT BARS
+   ========================================================================== */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 52px;
+}
+
+.search-icon {
+    color: var(--text-muted);
+    margin-right: 12px;
+}
+
+.search-wrapper input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+/* Input Form Styling */
+.input-card {
+    display: flex;
+    padding: 8px;
+    gap: 8px;
+}
+
+.input-card input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    padding: 0 16px;
+    font-size: 1rem;
+}
+
+.input-card input::placeholder {
+    color: var(--text-muted);
+}
+
+.btn-primary {
+    background: var(--primary-grad);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    height: 44px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+    filter: brightness(1.05);
+}
+
+/* ==========================================================================
+   7. TASK LIST & EMPTY STATE
+   ========================================================================== */
+.tasks-container {
+    min-height: 200px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+    gap: 12px;
+}
+
+.empty-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.empty-state h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+/* Individual Task Row Styling */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    gap: 12px;
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.task-item:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--glass-shadow);
+}
+
+/* Left side content elements */
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+}
+
+/* Styled Checkbox system */
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-muted);
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    flex-shrink: 0;
+}
+
+.custom-checkbox svg {
+    width: 14px;
+    height: 14px;
+    color: white;
+    transform: scale(0);
+    transition: var(--transition-smooth);
+}
+
+.task-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    word-break: break-word;
+    transition: var(--transition-smooth);
+    outline: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+}
+
+/* Completed Task state styling modifiers */
+.task-item.completed .custom-checkbox {
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+.task-item.completed .custom-checkbox svg {
+    transform: scale(1);
+}
+
+.task-item.completed .task-text {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Right Side Actions Panel */
+.task-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.edit-btn:hover { color: var(--cyan); }
+.delete-btn:hover { color: #f43f5e; }
+
+/* Inline Edit Mode Configuration */
+.task-text[contenteditable="true"] {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 6px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px var(--cyan);
+}
+
+/* ==========================================================================
+   8. KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-10px) scale(0.95); }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+    
+    .app-container {
+        gap: 16px;
+    }
+    
+    .stats-card {
+        padding: 14px 8px;
+    }
+    
+    .stat-value {
+        font-size: 1.4rem;
+    }
+    
+    .btn-primary span {
+        display: none; /* Hide button text on extra small phones for layout symmetry */
+    }
+    
+    .btn-primary {
+        padding: 0 14px;
+    }
+}
